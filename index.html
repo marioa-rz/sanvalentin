@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <title>Carta de San Valentín 💌</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;600;700&family=Inter:wght@300;400;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="./styles.css" />
+
+    <!-- Confetti -->
+    <script
+      src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.2/dist/confetti.browser.min.js"
+      defer
+    ></script>
+    <script src="./app.js" defer></script>
+  </head>
+
+  <body>
+    <!-- Modal inicio (gate de audio) -->
+    <div
+      class="modal modal--start"
+      id="startModal"
+      aria-hidden="false"
+      role="dialog"
+    >
+      <div class="modal__backdrop"></div>
+
+      <div class="modal__panel modal__panel--start" role="document">
+        <p class="modal__mini">Antes de empezar</p>
+        <h2 class="modal__title">¿Lista para abrir la carta?</h2>
+        <p class="modal__text">Toca el botón para comenzar guapa</p>
+
+        <div class="modal__actions">
+          <button class="btn btn--yes" id="startBtn" type="button">
+            Empezar 💕
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <audio
+      id="bgAudio"
+      src="./mrs-magic.mp3"
+      preload="auto"
+      loop
+      muted
+      playsinline
+    ></audio>
+
+    <main class="page" id="page">
+      <header class="top">
+        <button
+          class="music"
+          id="musicBtn"
+          type="button"
+          aria-label="Reproducir música"
+          title="Música"
+        >
+          <span class="music__icon" aria-hidden="true">▶</span>
+        </button>
+      </header>
+
+      <section class="card" aria-labelledby="title">
+        <div class="card__glow" aria-hidden="true"></div>
+
+        <h1 class="title" id="title">¿Quieres ser mi San Valentín?</h1>
+
+        <div class="arena" id="arena" aria-label="Zona de decisión">
+          <div class="choices" id="choices">
+            <button class="btn btn--yes" id="yesBtn" type="button">Sisisisisi</button>
+            <button class="btn btn--no" id="noBtn" type="button">No.</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Modal celebración -->
+      <div class="modal" id="modal" aria-hidden="true" role="dialog">
+        <div class="modal__backdrop" data-close="true"></div>
+
+        <div class="modal__panel" role="document" aria-label="Celebración">
+          <h2 class="modal__title">Yeiii, sabia que dirías que sí!</h2>
+          <p class="modal__text">
+            Gracias por aceptar y ser mi san valentin, espero tengamos muchos
+            más mi chiquita hermosaaaa <br />
+          </p>
+
+          <p class="modal__text">Te amoooooooooo<br /></p>
+
+          <div class="modal__actions">
+            <button class="btn btn--ghost" id="moreConfetti" type="button">
+              Más confeti :o
+            </button>
+            <button class="btn btn--yes" data-close="true" type="button">
+              Aceptar
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Popup mini (para mensajes cuando logran tocar "No") -->
+      <div
+        class="popup"
+        id="popup"
+        aria-hidden="true"
+        role="dialog"
+        aria-live="polite"
+      >
+        <div class="popup__panel" role="document" aria-label="Mensaje">
+          <div class="popup__header">
+            <div class="popup__badge"></div>
+            <button
+              class="popup__close"
+              id="popupClose"
+              type="button"
+              aria-label="Cerrar"
+            >
+              ✕
+            </button>
+          </div>
+
+          <p class="popup__text" id="popupText">Mensaje</p>
+
+          <div class="popup__actions">
+            <button class="btn btn--ghost" id="popupOk" type="button">
+              Ok
+            </button>
+          </div>
+        </div>
+      </div>
+    </main>
+  </body>
+</html>
